@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fact_order_items
+    description: "Fact table at order item grain — one row per order item"
+    columns:
+      - name: order_item_key
+        description: "Surrogate key"
+        tests: [unique, not_null]
+      - name: customer_key
+        description: "FK to dim_customer"
+        tests: [not_null]
+      - name: product_key
+        description: "FK to dim_product"
+        tests: [not_null]
+      - name: seller_key
+        description: "FK to dim_seller"
+        tests: [not_null]
+      - name: price
+        description: "Item price"
+      - name: freight_value
+        description: "Shipping cost"
+      - name: total_amount
+        description: "Price + freight"
+      - name: delivery_days
+        description: "Days taken to deliver"
+
+  - name: dim_customer
+    description: "Customer dimension — one row per customer"
+    columns:
+      - name: customer_key
+        description: "Surrogate key"
+        tests: [unique, not_null]
+      - name: customer_id
+        description: "Natural key from source"
+        tests: [not_null]
+
+  - name: dim_product
+    description: "Product dimension with English category"
+    columns:
+      - name: product_key
+        description: "Surrogate key"
+        tests: [unique, not_null]
+
+  - name: dim_seller
+    description: "Seller dimension"
+    columns:
+      - name: seller_key
+        description: "Surrogate key"
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: "Date dimension generated from 2016 to 2019"
+    columns:
+      - name: date_key
+        description: "Integer date key YYYYMMDD"
+        tests: [unique, not_null]
