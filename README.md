@@ -61,3 +61,6 @@ Results
 3,095 sellers
 112,650 order items
 11/11 dbt tests passing
+
+<img width="1792" height="949" alt="image" src="https://github.com/user-attachments/assets/f049c7c0-8a1b-4127-9486-885bd626934d" />
+
